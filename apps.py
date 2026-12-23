@@ -4,6 +4,7 @@ import pandas as pd
 
 model = joblib.load('depression_model.joblib')
 st.title('Student Depression Prediction')
+st.caption("Learning project: the model predicts the Depression label from a student survey dataset. It is not a medical diagnosis.")  
 gdr=st.selectbox('Gender', ['Female', 'Male'])
 fam=st.selectbox('Family Background', ['Middle class', 'Lower Middle class', 'Rich class'])
 relsta=st.selectbox('Relationship Status', ['Single', 'Complicated', 'In a Relationship'])
