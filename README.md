@@ -98,3 +98,5 @@ This project predicts the Depression label already present in a student question
 - Without 'Health_condition', the models reach only about 0.70 to 0.75 ROC-AUC, so the remaining features carry limited information.
 - The threshold of 0.3 is a choice that favors finding Yes students over avoiding false Yes. A different goal would need a different threshold.
 - The test set was used for some earlier model comparisons, so it was not completely untouched.
+
+**Live app:** https://student-depression-prediction-basedonfeatures.streamlit.app
