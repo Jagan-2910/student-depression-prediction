@@ -17,6 +17,7 @@ tab1, tab2, tab3 = st.tabs(['Predict', 'Decision Making', 'About the Data'])
 
 #Model does prediction based on the chosen threshold.
 with tab1:
+	st.caption('Inputs are limited to the ranges and categories present in the training dataset, so results outside them are not supported.')   
 	gdr=st.selectbox('Gender', ['Female', 'Male'])
 	fam=st.selectbox('Family Background', ['Middle class', 'Lower Middle class', 'Rich class'])
 	relsta=st.selectbox('Relationship Status', ['Single', 'Complicated', 'In a Relationship'])
@@ -25,11 +26,11 @@ with tab1:
 	live=st.selectbox('Living Style', ['Bachelor', 'Family'])
 	frnd=st.selectbox('Friend Circle', ['Yes', 'No'])
 	home=st.selectbox('Home Division', ['Chittagong', 'Dhaka', 'Rajshahi', 'Mymensingh', 'Barisal',
-	       'Rangpur', 'Khulna', 'Sylhet'])
-	age=st.number_input('Age', min_value=17, max_value=28)
-	cursem=st.number_input('Current Semester', min_value=0, max_value=13)
-	cgpa=st.number_input('CGPA', min_value=2.25, max_value=4.00)
-	cost=st.number_input('Cost without study',min_value=0.00, max_value=32000.00)
+	       'Rangpur', 'Khulna', 'Sylhet'])                                                                                
+    age = st.number_input('Age', min_value=17, max_value=28, value=23, help='Dataset range: 17 to 28')   # whole numbers, median 23
+    cursem = st.number_input('Current Semester', min_value=0, max_value=13, value=5, help='Dataset range: 0 to 13')   # whole numbers, median 5
+    cgpa = st.number_input('CGPA', min_value=2.25, max_value=4.00, value=3.49, help='Dataset range: 2.25 to 4.00')   # decimals, median 3.49
+    cost = st.number_input('Cost without study', min_value=0.00, max_value=32000.00, value=9500.00, help='Dataset range: 0 to 32000')   # decimals, median 9500
 	if st.button("PREDICT"):
 		student = pd.DataFrame([{'Gender':gdr,'Age':age, 'Family_background':fam, 'Relationship_status':relsta, 'Marital_status':marry, 'Living_style':live, 'friend_circle':frnd, 'Health_condition':health, 'Home_division':home, 'Current_semester':cursem, 'CGPA':cgpa, 'Cost_without_study':cost}])
 		prob = model.predict_proba(student)[0,1]
