@@ -24,7 +24,7 @@ if st.button("PREDICT"):
 	student = pd.DataFrame([{'Gender':gdr,'Age':age, 'Family_background':fam, 'Relationship_status':relsta, 'Marital_status':marry, 'Living_style':live, 'friend_circle':frnd, 'Health_condition':health, 'Home_division':home, 'Current_semester':cursem, 'CGPA':cgpa, 'Cost_without_study':cost}])
 	prob = model.predict_proba(student)[0,1]
 	st.progress(prob)
-	st.write(f"Model Score:{prob:.2f} | Threshold: 0.30")
+	st.write(f"Model Score: {prob:.2f} | Threshold: 0.30")
 	result = model.predict(student)
 	if prob >= 0.3:
 		st.error("This is not a diagnosis, the result is based on the survey answers. Kindly consider to consult a medical counsellor.")
