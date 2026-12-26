@@ -49,7 +49,7 @@ with tab2:
 		ax.set_xlim(0,1)
 		ax.set_xlabel('Model Score')
 		st.pyplot(fig)
-		st.write(f"Model Score P(Yes): {prob} | Threshold: {THRESHOLD}")
+		st.write(f"Model Score P(Yes): {prob.2f} | Threshold: {THRESHOLD}")
 
 with tab3:
 	st.subheader('Dataset')
