@@ -49,6 +49,7 @@ with tab2:
 		ax.set_xlim(0,1)
 		ax.set_xlabel('Model Score')
 		st.pyplot(fig)
+		st.write(f"Model Score P(Yes): {prob} | Threshold: {THRESHOLD}")
 
 with tab3:
 	st.subheader('Dataset')
@@ -57,7 +58,7 @@ with tab3:
 
 	st.subheader('Model')
 	st.write('Algorithm: Logistic Regression')
-	st.write(f"Threshold: {THRESHOLD}")
+	
 	st.write('Test recall: 94.7% | Test precision: 92.9%')
 	st.write('Test set: 1340 students | Missed: 19 | False alarms: 26')
 
