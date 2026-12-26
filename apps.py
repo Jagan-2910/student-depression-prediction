@@ -54,7 +54,8 @@ with tab2:
 with tab3:
 	st.subheader('Dataset')
 	st.write('Source: [Kaggle: Student Depression Detection Dataset](https://www.kaggle.com/datasets/mkhoirulmustaqim/student-depression-detection-dataset)')
-	st.write('Students (rows): 4464 | Features: 12')
+	st.write('Students (rows): 4464 | Columns: 13 (12 features + 1 target)')
+	st.write('Target: Depression (Yes / No)')
 
 	st.subheader('Model')
 	st.write('Algorithm: Logistic Regression')
