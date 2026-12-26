@@ -1,5 +1,7 @@
 # Student Depression Prediction
 
+**Live app:** https://student-depression-prediction-basedonfeatures.streamlit.app
+
 This project predicts the Depression label already present in a student questionnaire dataset, using demographic, academic and lifestyle features. It predicts the dataset's label, not a clinical diagnosis.
 
 ## Dataset
@@ -20,6 +22,7 @@ This project predicts the Depression label already present in a student question
 - Threshold chosen using training cross-validation, to avoid missing students labelled Yes. Moving from 0.5 to 0.3 caught 30 more Yes students at the cost of 44 more false Yes.
 - The test set was used once, at the end, to check the final model (342 of 361 found, 19 missed, 26 false Yes).
 - The final model is used in a Streamlit app that runs locally.
+- The final model is deployed as a Streamlit app on Streamlit Community Cloud.
 
 ## Results
 
@@ -81,6 +84,14 @@ This project predicts the Depression label already present in a student question
 
 - The threshold was chosen on the training set only. The test set had also been used earlier to compare Logistic Regression models at the default 0.5 threshold, so it was not completely untouched during model comparison.
 
+## App
+The app has three tabs:
+- **Predict:** enter the 12 survey inputs and get the model's result.
+- **How it decides:** shows the model score (probability of Yes) against the 0.3 threshold.
+- **About the data:** notes on the dataset and its limitations.
+
+The app predicts the dataset's Depression label. It is not a medical diagnosis.
+
 ## Health_condition note
 
 'Health_condition' has a very strong link with the target (Cramér's V = 0.81). Every student marked "Good" is labelled No and every student marked "Critical" is labelled Yes in this dataset.
@@ -97,6 +108,9 @@ This project predicts the Depression label already present in a student question
 - The results come from one dataset and have not been tested on students from other places or years. High cross-validation scores do not prove the model will work on new data.
 - Without 'Health_condition', the models reach only about 0.70 to 0.75 ROC-AUC, so the remaining features carry limited information.
 - The threshold of 0.3 is a choice that favors finding Yes students over avoiding false Yes. A different goal would need a different threshold.
+- The model was trained on a dataset with limited ranges (for example CGPA from 2.25 to 4.00, age from 17 to 28) and fixed categories, so it cannot make reliable predictions outside them. The app limits inputs to these ranges.
 - The test set was used for some earlier model comparisons, so it was not completely untouched.
 
-**Live app:** https://student-depression-prediction-basedonfeatures.streamlit.app
+## Run locally
+1. Install the libraries: `pip install -r requirements.txt`
+2. Run the app: `streamlit run apps.py`
