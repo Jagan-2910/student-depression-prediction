@@ -4,7 +4,8 @@ import pandas as pd
 
 model = joblib.load('depression_model.joblib')
 st.title('Student Depression Prediction')
-st.caption("Learning project: the model predicts the Depression label from a student survey dataset. It is not a medical diagnosis.")  
+st.caption("Learning project: the model predicts the Depression label from a student survey dataset. It is not a medical diagnosis.")
+
 gdr=st.selectbox('Gender', ['Female', 'Male'])
 fam=st.selectbox('Family Background', ['Middle class', 'Lower Middle class', 'Rich class'])
 relsta=st.selectbox('Relationship Status', ['Single', 'Complicated', 'In a Relationship'])
@@ -22,6 +23,8 @@ cost=st.number_input('Cost without study',min_value=0.00, max_value=32000.00)
 if st.button("PREDICT"):
 	student = pd.DataFrame([{'Gender':gdr,'Age':age, 'Family_background':fam, 'Relationship_status':relsta, 'Marital_status':marry, 'Living_style':live, 'friend_circle':frnd, 'Health_condition':health, 'Home_division':home, 'Current_semester':cursem, 'CGPA':cgpa, 'Cost_without_study':cost}])
 	prob = model.predict_proba(student)[0,1]
+	st.progress(prob)
+	st.write(f"Model Score:{prob:.2f} | Threshold: 0.30")
 	result = model.predict(student)
 	if prob >= 0.3:
 		st.error("This is not a diagnosis, the result is based on the survey answers. Kindly consider to consult a medical counsellor.")
