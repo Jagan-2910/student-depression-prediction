@@ -1,11 +1,18 @@
 import streamlit as st
 import joblib
 import pandas as pd
+import matplotlib.pyplot as plt
 
 model = joblib.load('depression_model.joblib')
+THRESHOLD = 0.3
+
 st.title('Student Depression Prediction')
 st.caption("Learning project: the model predicts the Depression label from a student survey dataset. It is not a medical diagnosis.")
 
+prob = None
+
+tab1, tab2, tab3 = st.tabs(['Predict', 'Decision Making', 'About the Data'])
+#input features are listed below with its available categories from the dataset.
 gdr=st.selectbox('Gender', ['Female', 'Male'])
 fam=st.selectbox('Family Background', ['Middle class', 'Lower Middle class', 'Rich class'])
 relsta=st.selectbox('Relationship Status', ['Single', 'Complicated', 'In a Relationship'])
@@ -20,18 +27,33 @@ cursem=st.number_input('Current Semester', min_value=0, max_value=13)
 cgpa=st.number_input('CGPA', min_value=2.25, max_value=4.00)
 cost=st.number_input('Cost without study',min_value=0.00, max_value=32000.00)
 
-if st.button("PREDICT"):
-	student = pd.DataFrame([{'Gender':gdr,'Age':age, 'Family_background':fam, 'Relationship_status':relsta, 'Marital_status':marry, 'Living_style':live, 'friend_circle':frnd, 'Health_condition':health, 'Home_division':home, 'Current_semester':cursem, 'CGPA':cgpa, 'Cost_without_study':cost}])
-	prob = model.predict_proba(student)[0,1]
-	st.progress(prob)
-	st.write(f"Model Score: {prob:.2f} | Threshold: 0.30")
-	result = model.predict(student)
-	if prob >= 0.3:
-		st.error("This is not a diagnosis, the result is based on the survey answers. Kindly consider to consult a medical counsellor.")
+#Model does prediction based on the chosen threshold.
+with tab1:
+	if st.button("PREDICT"):
+		student = pd.DataFrame([{'Gender':gdr,'Age':age, 'Family_background':fam, 'Relationship_status':relsta, 'Marital_status':marry, 'Living_style':live, 'friend_circle':frnd, 'Health_condition':health, 'Home_division':home, 'Current_semester':cursem, 'CGPA':cgpa, 'Cost_without_study':cost}])
+		prob = model.predict_proba(student)[0,1]
+		if prob >= 0.3:
+			st.error("This is not a diagnosis, the result is based on the survey answers. Kindly consider to consult a medical counsellor.")
+		else:
+			st.success("No problem at all !!")
+
+with tab2:
+	if prob is None:
+		st.info('Click Predict to visualize the result!')
+				
 	else:
-		st.success("No problem at all !!")
+		fig, ax = plt.subplots(figsize=(6,1.5))
+		ax.barh(['P(Yes)'], ['prob'])
+		ax.axvline(THRESHOLD, linestyle='--')
+		ax.set_xlim(0,1)
+		ax.set_xlabel('Model Score')
+		st.pyplot(fig)
+
+with tab3:
+	st.write('Coming soon')
+
 	
-	st.warning("NOTE: Health condition contributes heavily to predict Depression")
 	
-	st.write("The student is analysed only based on the 12 survey answers")
+st.warning("NOTE: Health condition contributes heavily to predict Depression")
+st.write("The student is analysed only based on the 12 survey answers")
 
