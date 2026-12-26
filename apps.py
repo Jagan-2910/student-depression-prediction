@@ -49,11 +49,11 @@ with tab2:
 		ax.set_xlim(0,1)
 		ax.set_xlabel('Model Score')
 		st.pyplot(fig)
-		st.write(f"Model Score P(Yes): {prob.2f} | Threshold: {THRESHOLD}")
+		st.write(f"Model Score P(Yes): {prob:.2f} | Threshold: {THRESHOLD}")
 
 with tab3:
 	st.subheader('Dataset')
-	st.write('Source:https://www.kaggle.com/datasets/mkhoirulmustaqim/student-depression-detection-dataset')
+	st.write('Source: [Kaggle: Student Depression Detection Dataset](https://www.kaggle.com/datasets/mkhoirulmustaqim/student-depression-detection-dataset)')
 	st.write('Students (rows): 4464 | Features: 12')
 
 	st.subheader('Model')
