@@ -67,6 +67,16 @@ with tab3:
 	st.subheader('Limitations')
 	st.warning("NOTE: Health condition contributes heavily to predict Depression")
 	st.write("The student is analysed only based on the 12 survey answers, not a medical diagnosis.")
+	
+	st.subheader('Health_condition and the label')                                    
+	cats = ['Good', 'Normal', 'Abnormal', 'Critical']                                
+	yes_pct = [0, 4.64, 54.94, 100]                                                   
+	fig, ax = plt.subplots(figsize=(6, 3))                                            
+	ax.bar(cats, yes_pct)                                                             
+	ax.set_ylabel('% labelled Yes')                                                
+	ax.set_ylim(0, 100)                                                               
+	st.pyplot(fig)                                                                   
+	st.caption('Every student marked Good is labelled No and every student marked Critical is labelled Yes in this dataset. How this feature was collected is not documented.')  
 
 	
 	
