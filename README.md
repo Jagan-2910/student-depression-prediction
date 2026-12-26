@@ -59,6 +59,7 @@ This project predicts the Depression label already present in a student question
 | Gradient Boosting | 100 trees, learning rate 0.1, depth 3 | 0.743 |
 
 - All four algorithms stay between about 0.70 and 0.75, which suggests the limit comes from the available features rather than the algorithm.
+- A simple model (Logistic Regression) performed about as well as the more complex algorithms on this dataset, so it was chosen for being easier to explain.
 - The depths above were chosen on this feature set (without 'Health_condition').
 
 ### 4. Choosing the threshold (Logistic Regression, 5-fold CV predictions on training set: 840 Yes, 2,284 No)
