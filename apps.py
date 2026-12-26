@@ -13,29 +13,30 @@ prob = None
 
 tab1, tab2, tab3 = st.tabs(['Predict', 'Decision Making', 'About the Data'])
 #input features are listed below with its available categories from the dataset.
-gdr=st.selectbox('Gender', ['Female', 'Male'])
-fam=st.selectbox('Family Background', ['Middle class', 'Lower Middle class', 'Rich class'])
-relsta=st.selectbox('Relationship Status', ['Single', 'Complicated', 'In a Relationship'])
-health=st.selectbox('Health Condition', ['Critical', 'Abnormal', 'Good', 'Normal'])
-marry=st.selectbox('Marital Status', ['Unmarried', 'Married', 'Separated'])
-live=st.selectbox('Living Style', ['Bachelor', 'Family'])
-frnd=st.selectbox('Friend Circle', ['Yes', 'No'])
-home=st.selectbox('Home Division', ['Chittagong', 'Dhaka', 'Rajshahi', 'Mymensingh', 'Barisal',
-       'Rangpur', 'Khulna', 'Sylhet'])
-age=st.number_input('Age', min_value=17, max_value=28)
-cursem=st.number_input('Current Semester', min_value=0, max_value=13)
-cgpa=st.number_input('CGPA', min_value=2.25, max_value=4.00)
-cost=st.number_input('Cost without study',min_value=0.00, max_value=32000.00)
+
 
 #Model does prediction based on the chosen threshold.
 with tab1:
+	gdr=st.selectbox('Gender', ['Female', 'Male'])
+	fam=st.selectbox('Family Background', ['Middle class', 'Lower Middle class', 'Rich class'])
+	relsta=st.selectbox('Relationship Status', ['Single', 'Complicated', 'In a Relationship'])
+	health=st.selectbox('Health Condition', ['Critical', 'Abnormal', 'Good', 'Normal'])
+	marry=st.selectbox('Marital Status', ['Unmarried', 'Married', 'Separated'])
+	live=st.selectbox('Living Style', ['Bachelor', 'Family'])
+	frnd=st.selectbox('Friend Circle', ['Yes', 'No'])
+	home=st.selectbox('Home Division', ['Chittagong', 'Dhaka', 'Rajshahi', 'Mymensingh', 'Barisal',
+	       'Rangpur', 'Khulna', 'Sylhet'])
+	age=st.number_input('Age', min_value=17, max_value=28)
+	cursem=st.number_input('Current Semester', min_value=0, max_value=13)
+	cgpa=st.number_input('CGPA', min_value=2.25, max_value=4.00)
+	cost=st.number_input('Cost without study',min_value=0.00, max_value=32000.00)
 	if st.button("PREDICT"):
 		student = pd.DataFrame([{'Gender':gdr,'Age':age, 'Family_background':fam, 'Relationship_status':relsta, 'Marital_status':marry, 'Living_style':live, 'friend_circle':frnd, 'Health_condition':health, 'Home_division':home, 'Current_semester':cursem, 'CGPA':cgpa, 'Cost_without_study':cost}])
 		prob = model.predict_proba(student)[0,1]
 		if prob >= 0.3:
 			st.error("This is not a diagnosis, the result is based on the survey answers. Kindly consider to consult a medical counsellor.")
 		else:
-			st.success("No problem at all !!")
+			st.success("The model did not flag this response. It can be wrong and is not a diagnosis. If you are feeling low, please talk to a counsellor.")
 
 with tab2:
 	if prob is None:
@@ -43,17 +44,28 @@ with tab2:
 				
 	else:
 		fig, ax = plt.subplots(figsize=(6,1.5))
-		ax.barh(['P(Yes)'], ['prob'])
+		ax.barh(['P(Yes)'], [prob])
 		ax.axvline(THRESHOLD, linestyle='--')
 		ax.set_xlim(0,1)
 		ax.set_xlabel('Model Score')
 		st.pyplot(fig)
 
 with tab3:
-	st.write('Coming soon')
+	st.subheader('Dataset')
+	st.write('Source:https://www.kaggle.com/datasets/mkhoirulmustaqim/student-depression-detection-dataset')
+	st.write('Students (rows): 4464 | Features: 12')
+
+	st.subheader('Model')
+	st.write('Algorithm: Logistic Regression')
+	st.write(f"Threshold: {THRESHOLD}")
+	st.write('Test recall: 94.7% | Test precision: 92.9%')
+	st.write('Test set: 1340 students | Missed: 19 | False alarms: 26')
+
+	st.subheader('Limitations')
+	st.warning("NOTE: Health condition contributes heavily to predict Depression")
+	st.write("The student is analysed only based on the 12 survey answers, not a medical diagnosis.")
 
 	
 	
-st.warning("NOTE: Health condition contributes heavily to predict Depression")
-st.write("The student is analysed only based on the 12 survey answers")
+
 
